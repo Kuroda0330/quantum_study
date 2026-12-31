@@ -1,0 +1,53 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>量子力学 1B ｜ 学習ノート</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:880px;padding:24px 16px 80px;background:#f6f7f5;color:#193533;font:15px/1.7 system-ui,sans-serif}header,.line,summary,nav{display:flex;align-items:center;gap:12px}header,.line{justify-content:space-between}small,footer{font-size:13px;color:#526b67}header b{font-size:18px}i{font:italic 28px Georgia;color:#138271}section,details{background:white;border:1px solid #dae3df;border-radius:16px;margin:10px 0;overflow:hidden}section{padding:20px}article{background:#103d3b;color:white;border-radius:20px;margin:18px 0;padding:24px;position:relative;overflow:hidden}article small{color:#bfe7dc}canvas{position:absolute;right:0;top:0;width:48%;height:122px}strong{font-size:36px;letter-spacing:-1px}h2{font-size:18px;margin:0 0 6px}p{margin:6px 0}progress{accent-color:#80e6bc;width:100%;height:12px;margin:12px 0}button{font:inherit;border:0;border-radius:10px;background:#e5eeea;color:#16443d;padding:8px 14px;cursor:pointer}nav{margin:22px 0 12px;gap:5px}nav button{flex:1;padding:9px 2px}button[aria-pressed=true],#jump{background:#14685c;color:white}summary{padding:16px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary b{flex:1}summary:after{content:'＋'}details[open] summary:after{content:'−'}details[open]{border-color:#418878}details div{padding:0 16px 16px}label{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;border-top:1px solid #edf0ef}input{height:20px;width:20px;accent-color:#14685c;flex:none}label:has(:checked){color:#647874}em{font:normal 13px system-ui;background:#eff4f0;border-radius:7px;padding:5px 8px;color:#28584a}.weak{color:#9d491d;background:#fff1dd}footer{margin-top:22px}#jump{margin-top:12px}time{font-variant-numeric:tabular-nums;color:#45736a} @media(max-width:480px){summary{gap:7px;padding:14px 10px;font-size:14px}article{padding:18px}canvas{width:40%}section{padding:16px}header b{font-size:16px}}
+</style>
+<header><b><i>ψ</i>　量子力学 1B</b><small>期末試験　2027.1.19</small></header>
+<article><canvas width="800" height="260" aria-hidden="true"></canvas><small>試験まで</small><br><strong id="days"></strong><br><br><div class="line"><b id="pct"></b><small id="count"></small></div><progress id="bar"></progress><div>1/10 までに全範囲を一周　·　1日 2時間以上</div></article>
+<section><small>次の課題</small><h2 id="next"></h2><p id="task"></p><small id="book"></small><br><button id="jump">課題を開く ↓</button></section>
+<nav><button>学習計画</button><button>要復習</button><button>学習記録</button></nav><main></main>
+<footer>日付は予定日。進捗率は全期間のチェック済み課題の割合です。手動の変更はこのブラウザだけに保存され、チャットには送信されません。<span id="warn"></span></footer>
+<script>
+const plan=[
+['12/30','状態ケットと測定','小出 I 6.2〜6.4 ｜ 演習1','規格化と内積','測定確率と期待値','完全性関係から演算子を構成する'],
+['12/31','基底変換と対角化','中間範囲 p.17〜20、28〜31 ｜ 演習2','新しい基底で成分を求める','固有基底で対角化し測定確率を求める','問23　期待値を元の基底・新しい基底・測定確率の3通りで求める'],
+['12/31','交換関係と縮退','小出 I 6.7〜6.8 ｜ 中間範囲 p.36〜39、46〜49','交換子を定義から展開する','縮退部分空間で対角化する','演習3で同時固有ケットを求める'],
+['1/1','調和振動子','小出 I 6.5 ｜ 中間範囲 p.52〜58','生成・消滅演算子の交換関係を導く','ノルムから係数を求める','位置の2乗の期待値を計算する'],
+['1/2','角運動量','小出 I 6.6 ｜ 中間範囲 p.66〜77','昇降演算子の交換関係を示す','規格化係数を導く','演習5で行列を構成する'],
+['1/3','スピンと測定','小出 I 8.1 ｜ 講義 p.4〜14','パウリ行列を構成する','異なる軸での測定確率を求める','演習6で分散を計算する'],
+['1/4','スピンの回転','講義 p.15〜27 ｜ 演習7','回転演算子を指数関数から導く','任意方向の固有ケットを求める','回転後の測定確率を求める'],
+['1/5','テンソル積','講義 p.28〜42 ｜ 演習8','積状態を列表示する','部分系の演算子を4行4列で表す'],
+['1/6','二つのスピンの合成','小出 II 10.4 ｜ 講義 p.43〜56','降演算子から三重項を作る','直交性から一重項を作る','演習9で全スピンの2乗を対角化する'],
+['1/7','一般の角運動量合成','小出 I 8.4 ｜ 講義 p.57〜69','合成できる量子数を列挙する','p.65 の理解度チェックを解く','演習10で相互作用の固有値を求める'],
+['1/8','縮退のない摂動論','小出 I 7.1 ｜ 講義 p.83〜88','一次のエネルギーとケット補正を導く','二次のエネルギー補正を導く','二次のケット補正と規格化を確認する'],
+['1/9','調和振動子への摂動','小出 I 7.3 ｜ 講義 p.89〜97','位置と位置の2乗による補正を求める','演習12で4乗の行列要素を求める','二次までのエネルギーを計算する'],
+['1/10','縮退がある場合','小出 I 7.4 ｜ 講義 p.99〜105','分母がゼロになる理由を説明する','縮退部分の摂動を対角化する','二次元調和振動子の例題を解く'],
+...['スピンと回転','合成系','調和振動子と摂動','予想試験 1','苦手分野','予想試験 2','予想試験 3','最終確認'].map((t,i)=>['1/'+(11+i),t,'総復習 ｜ 大問1・2',t.startsWith('予想')?'大問2問を時間を計って解く':'資料を閉じて重要な導出を再現する','間違えた箇所を解き直す'])];
+const done=new Set(['0-0','0-1','0-2','1-0','1-1']), review=new Set(['1-2']);
+const log=[['12/31','基底変換・問22まで','固有基底での測定確率を計算。次は問23。行列積の順序と、期待値が基底によらない理由を記述で確認する。'],['12/30','状態ケットと測定','小出 I 6.2〜6.4 を初読。測定確率と外積表示を翌日の記述問題で復習。']];
+</script><script>
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('nav button')],main=document.querySelector('main');
+let state={},tab=0,open=-1;
+function warn(){$('warn').textContent=' 保存できないため、変更は一時的です。'}
+try{state=JSON.parse(localStorage.getItem('q1b')||'{}')}catch{warn()}
+const has=(k,s)=>s[k]??(k.startsWith('r')?review.has(k.slice(1)):done.has(k));
+function day(){let now=new Date(Date.now()+32400000),d=(Date.UTC(2027,0,19)-Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()))/86400000;$('days').textContent=d>0?'あと '+d+' 日':d===0?'試験当日':'試験終了'}
+day();setInterval(day,60000);
+let ctx=document.querySelector('canvas').getContext('2d');
+for(let j=0;j<16;j++){ctx.beginPath();for(let x=0;x<800;x++){let y=132+Math.exp(-(((x-445)/260)**2))*100*Math.sin(x/56+j*.13);ctx.lineTo(x,y)}ctx.strokeStyle='rgba(132,232,197,'+(.25+j*.035)+')';ctx.lineWidth=2;ctx.stroke()}
+function render(){
+let total=0,n=0,first=-1,focus='',html='';
+plan.forEach(([date,title,ref,...tasks],i)=>{
+let body='',marked=0,checked=0;
+tasks.forEach((t,j)=>{let key=i+'-'+j,c=has(key,state),r=has('r'+key,state);total++;if(c){n++;checked++}else if(first<0){first=i;focus=t}if(r)marked++;
+if(tab!==1||r)body+='<label><input type="checkbox" data-k="'+key+'" '+(c?'checked':'')+'>'+t+'</label><button class="'+(r?'weak':'')+'" data-r="'+key+'">'+(r?'要復習を解除':'要復習に追加')+'</button>'});
+if(body)html+='<details id="p'+i+'" '+(i===open||tab===1?'open':'')+'><summary><time>'+date+'</time><b>'+title+'</b><em>'+checked+'/'+tasks.length+'</em></summary><div><p><small>'+ref+'</small></p>'+body+'</div></details>'});
+$('next').textContent=first<0?'全課題完了':plan[first][1];$('task').textContent=focus;$('book').textContent=first<0?'':plan[first][2];$('jump').hidden=first<0;
+$('jump').onclick=()=>{tab=0;open=first;render();$('p'+first).scrollIntoView({behavior:'smooth'})};
+$('pct').textContent='全体の進捗　'+Math.round(n/total*100)+'%';$('count').textContent=n+' / '+total+' 課題';$('bar').max=total;$('bar').value=n;
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));
+main.innerHTML=tab===2?log.map(([d,t,p])=>'<section><small>'+d+'</small><h2>'+t+'</h2>'+p+'</section>').join(''):html||'<section>要復習の課題はありません。</section>'}
+function change(el,key){open=Number(el.closest('details').id.slice(1));state[key]=!has(key,state);try{localStorage.setItem('q1b',JSON.stringify(state))}catch{warn()}render()}
+main.onchange=e=>change(e.target,e.target.dataset.k);main.onclick=e=>{if(e.target.dataset.r)change(e.target,'r'+e.target.dataset.r)};
+buttons.forEach((b,i)=>b.onclick=()=>{tab=i;render()});render()
+</script></html>

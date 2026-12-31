@@ -1,7 +1,9 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>量子力学 1B ｜ 学習ノート</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:880px;padding:24px 16px 80px;background:#f6f7f5;color:#193533;font:15px/1.7 system-ui,sans-serif}header,.line,summary,nav{display:flex;align-items:center;gap:12px}header,.line{justify-content:space-between}small,footer{font-size:13px;color:#526b67}header b{font-size:18px}i{font:italic 28px Georgia;color:#138271}section,details{background:white;border:1px solid #dae3df;border-radius:16px;margin:10px 0;overflow:hidden}section{padding:20px}article{background:#103d3b;color:white;border-radius:20px;margin:18px 0;padding:24px;position:relative;overflow:hidden}article small{color:#bfe7dc}canvas{position:absolute;right:0;top:0;width:48%;height:122px}strong{font-size:36px;letter-spacing:-1px}h2{font-size:18px;margin:0 0 6px}p{margin:6px 0}progress{accent-color:#80e6bc;width:100%;height:12px;margin:12px 0}button{font:inherit;border:0;border-radius:10px;background:#e5eeea;color:#16443d;padding:8px 14px;cursor:pointer}nav{margin:22px 0 12px;gap:5px}nav button{flex:1;padding:9px 2px}button[aria-pressed=true],#jump{background:#14685c;color:white}summary{padding:16px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary b{flex:1}summary:after{content:'＋'}details[open] summary:after{content:'−'}details[open]{border-color:#418878}details div{padding:0 16px 16px}label{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;border-top:1px solid #edf0ef}input{height:20px;width:20px;accent-color:#14685c;flex:none}label:has(:checked){color:#647874}em{font:normal 13px system-ui;background:#eff4f0;border-radius:7px;padding:5px 8px;color:#28584a}.weak{color:#9d491d;background:#fff1dd}footer{margin-top:22px}#jump{margin-top:12px}time{font-variant-numeric:tabular-nums;color:#45736a} @media(max-width:480px){summary{gap:7px;padding:14px 10px;font-size:14px}article{padding:18px}canvas{width:40%}section{padding:16px}header b{font-size:16px}}
-#review a{color:#14685c}#review h3{margin:22px 0 5px;border-top:1px solid #dae3df;padding-top:16px;font-size:17px}#review p{line-height:1.9}#review .eq{background:#eff6f3;padding:10px 14px;border-radius:10px;overflow-wrap:anywhere}#review a{display:inline-block;margin-right:14px;padding:5px 0}#review [id]{scroll-margin-top:14px}</style>
+#review a{color:#14685c}#review h3{margin:22px 0 5px;border-top:1px solid #dae3df;padding-top:16px;font-size:17px}#review p{line-height:1.9}#review .eq{background:#eff6f3;padding:10px 14px;border-radius:10px;overflow-wrap:anywhere}#review a{display:inline-block;margin-right:14px;padding:5px 0}#review [id]{scroll-margin-top:14px}mjx-container{font-size:110%!important}#review .eq{padding:10px 12px}.mathrow{overflow-x:auto;white-space:nowrap;padding:9px 2px;text-align:center;font-size:16px}#practice p,#practice details div{line-height:2.1}#practice mjx-container{margin:5px 0}#practice summary mjx-container{margin:0}@media(max-width:440px){.mathrow{font-size:14px}#review .eq{padding:8px}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 <header><b><i>ψ</i>　量子力学 1B</b><small>期末試験　2027.1.19</small></header>
 <article><canvas width="800" height="260" aria-hidden="true"></canvas><small>試験まで</small><br><strong id="days"></strong><br><br><div class="line"><b id="pct"></b><small id="count"></small></div><progress id="bar"></progress><div>1/10 までに全範囲を一周　·　1日 2時間以上</div></article>
 <section><small>次の課題</small><h2 id="next"></h2><p id="task"></p><small id="book"></small><br><a href="#review" style="color:#14685c">1/1 理論ノートへ</a>　<button id="jump">課題を開く ↓</button></section>
@@ -10,39 +12,39 @@
 <p>問45では、固有値を求めたあとに、もう一度「係数を求める」場面があった。最初に探すのは<b>測定値ごとに対応する固有状態</b>。次に調べるのは<b>準備した状態が、それぞれの固有状態とどれだけ重なるか</b>。この二つを分けると、計算の目的が見えてくる。</p>
 <a href="#basis">基底と係数</a><a href="#diag">対角化</a><a href="#measure">測定と平均</a><a href="#commute">交換と縮退</a><a href="#practice">演習へ ↓</a>
 <h3 id="basis">1　ケットと、その成分を区別する</h3>
-<p>ケット |ψ⟩ は系の状態を表す。正規直交基底を選ぶと、その状態を各基底の重ね合わせで書ける。係数を縦に並べたものが列ベクトル C になる。基底を変えると同じ状態でも成分は変わる。</p>
-<p class="eq">|ψ⟩ = c₁|1⟩ + c₂|2⟩<br>⟨1|ψ⟩ = c₁⟨1|1⟩ + c₂⟨1|2⟩ = c₁</p>
-<p>内積で係数を取り出せるのは、同じ基底との内積が1、異なる基底との内積が0だから。ブラを作るときは係数を複素共役にする。規格化の条件は ⟨ψ|ψ⟩ = |c₁|² + |c₂|² = 1。</p>
+<p>ケット \(|\psi\rangle\) は系の状態を表す。正規直交基底を選ぶと、その状態を各基底の重ね合わせで書ける。係数を縦に並べたものが列ベクトル \(C\) になる。基底を変えると同じ状態でも成分は変わる。</p>
+<div class="eq"><div class="mathrow">\(\displaystyle |\psi\rangle=c_1|1\rangle+c_2|2\rangle\)</div><div class="mathrow">\(\displaystyle \langle1|\psi\rangle=c_1\langle1|1\rangle+c_2\langle1|2\rangle=c_1\)</div></div>
+<p>内積で係数を取り出せるのは、同じ基底との内積が1、異なる基底との内積が0だから。ブラを作るときは係数を複素共役にする。規格化の条件は \(\langle\psi|\psi\rangle=|c_1|^2+|c_2|^2=1\)。</p>
 <h3>2　固有ベクトルから固有関数を作れる理由</h3>
-<p>固有状態とは、演算子を作用させると元の状態の定数倍になる状態。未知の固有関数を u(x) = x₁φ₁(x) + x₂φ₂(x) と置けば、未知なのは係数 x₁、x₂。固有値方程式に代入して基底ごとの係数を比較すると、行列の式 Ax = ax が得られる。</p>
-<p>だから、求めた固有ベクトルの成分を最初の展開式に戻せば固有関数になる。固有値を求める段階では det(A−aI) = 0 を解く。ここに測定前の |ψ⟩ を代入する必要はない。準備した状態が固有状態とは限らないからだ。</p>
+<p>固有状態とは、演算子を作用させると元の状態の定数倍になる状態。未知の固有関数を \(u(x)=x_1\phi_1(x)+x_2\phi_2(x)\) と置けば、未知なのは係数 \(x_1\)、\(x_2\)。固有値方程式に代入して基底ごとの係数を比較すると、行列の式 \(A\mathbf{x}=a\mathbf{x}\) が得られる。</p>
+<p>だから、求めた固有ベクトルの成分を最初の展開式に戻せば固有関数になる。固有値を求める段階では \(\det(A-aI)=0\) を解く。ここに測定前の \(|\psi\rangle\) を代入する必要はない。準備した状態が固有状態とは限らないからだ。</p>
 <h3 id="diag">3　対角化で何が変わるのか</h3>
-<p>行列の第 j 列には、演算子を第 j 基底に作用させた結果が入る。非対角成分は、その結果に含まれる別の基底の係数。固有状態を基底にすると、各列には自分自身の成分だけが残る。これが対角行列になる理由。</p>
-<p class="eq">問45のノートの順で書くと<br>|u₁⟩ = (|1⟩ + |2⟩)/√2　→ 固有値 6<br>|u₂⟩ = (|1⟩ − |2⟩)/√2　→ 固有値 2</p>
-<p>この順に列を並べた行列が U。列が正規直交しているので U†U = I。対角成分も同じ順に 6、2 と並ぶ。小さい順を指定されたら、列と対応する係数も一緒に入れ替える。</p>
-<h3>4　U†AU と U†C を使い分ける</h3>
-<p><b>U†C は状態の新しい係数。</b> U† の各行は固有状態のブラなので、掛け算の各行で dⱼ = ⟨uⱼ|ψ⟩ を計算している。以前感じた「新しい基底での係数を求めただけ」という理解はここでは正しい。</p>
-<p><b>U†AU は同じ演算子の新しい行列。</b> 右から順に、新しい係数を U で元の基底に戻し、A を作用させ、結果を U† で新しい基底に戻す。入力と出力の両方に基底変換が必要になる。</p>
-<p class="eq">C = UC′　→　C† = C′†U†<br>C†AC = C′†(U†AU)C′</p>
+<p>行列の第 \(j\) 列には、演算子を第 \(j\) 基底に作用させた結果が入る。非対角成分は、その結果に含まれる別の基底の係数。固有状態を基底にすると、各列には自分自身の成分だけが残る。これが対角行列になる理由。</p>
+<div class="eq">問45のノートの順で書くと<div class="mathrow">\(\displaystyle |u_1\rangle=\frac{|1\rangle+|2\rangle}{\sqrt2},\quad a_1=6\)</div><div class="mathrow">\(\displaystyle |u_2\rangle=\frac{|1\rangle-|2\rangle}{\sqrt2},\quad a_2=2\)</div></div>
+<p>この順に列を並べた行列が \(U\)。列が正規直交しているので \(U^\dagger U=I\)。対角成分も同じ順に 6、2 と並ぶ。小さい順を指定されたら、列と対応する係数も一緒に入れ替える。</p>
+<h3>4　\(U^\dagger AU\) と \(U^\dagger C\) を使い分ける</h3>
+<p><b>\(U^\dagger C\) は状態の新しい係数。</b> \(U^\dagger\) の各行は固有状態のブラなので、掛け算の各行で \(d_j=\langle u_j|\psi\rangle\) を計算している。以前感じた「新しい基底での係数を求めただけ」という理解はここでは正しい。</p>
+<p><b>\(U^\dagger AU\) は同じ演算子の新しい行列。</b> 右から順に、新しい係数を \(U\) で元の基底に戻し、\(A\) を作用させ、結果を \(U^\dagger\) で新しい基底に戻す。入力と出力の両方に基底変換が必要になる。</p>
+<div class="eq"><div class="mathrow">\(\displaystyle C=UC'\)　→　\(\displaystyle C^\dagger=(C')^\dagger U^\dagger\)</div><div class="mathrow">\(\displaystyle C^\dagger AC=(C')^\dagger(U^\dagger AU)C'\)</div></div>
 <p>共役転置では積の順序が逆になる。この等式から、基底を変えても同じ状態で同じ物理量を測る限り、期待値は変わらないとわかる。</p>
 <h3 id="measure">5　測定値・確率・期待値を分ける</h3>
 <p>測定値の候補は演算子の固有値。各結果の出やすさは、準備した状態と対応する固有状態との重なりで決まる。問45のように縮退がなければ、固有基底での係数が確率振幅で、その絶対値の2乗が測定確率になる。</p>
-<p class="eq">d₁ = (1+2i)/√10　→　P(6) = 1/2<br>d₂ = (1−2i)/√10　→　P(2) = 1/2<br>⟨A⟩ = 6 × 1/2 + 2 × 1/2 = 4</p>
+<div class="eq"><div class="mathrow">\(\displaystyle d_1=\frac{1+2i}{\sqrt{10}}\ \Rightarrow\ P(6)=\frac12\)</div><div class="mathrow">\(\displaystyle d_2=\frac{1-2i}{\sqrt{10}}\ \Rightarrow\ P(2)=\frac12\)</div><div class="mathrow">\(\displaystyle \langle A\rangle=6\cdot\frac12+2\cdot\frac12=4\)</div></div>
 <p><b>50％ずつ出るのは6と2。4が出る確率は0。</b> 4は、毎回同じ状態を準備して測定を繰り返したときに、結果の平均が近づく値。固有値を計算しただけでは、次の1回にどちらが出るかは決まらない。</p>
 <h3 id="commute">6　交換するのに、なぜもう一度対角化するのか</h3>
-<p>交換子 [A,B] = AB−BA は作用させる順序による差を表す。AB では B が先。交換子がゼロで A|u⟩ = a|u⟩ なら、次が成り立つ。</p>
-<p class="eq">A(B|u⟩) = BA|u⟩ = a(B|u⟩)</p>
-<p>つまり B を作用させても、結果は A の固有値 a に対応する空間にとどまる。その空間が1次元なら B|u⟩ は |u⟩ の定数倍。ところが同じ固有値に独立な状態が複数あると、その中で混ざりうる。これが縮退のある場合に注意する点。</p>
-<p>そこで、その空間の中で B を対角化する。選び直した基底は A の固有状態のまま、B の固有状態にもなる。これが同時固有基底。A だけを測るときは、同じ固有値に対応する正規直交基底の各確率を足す。</p>
+<p>交換子 \([A,B]=AB-BA\) は作用させる順序による差を表す。\(AB\) では \(B\) が先。交換子がゼロで \(A|u\rangle=a|u\rangle\) なら、次が成り立つ。</p>
+<div class="eq"><div class="mathrow">\(\displaystyle A(B|u\rangle)=BA|u\rangle=a(B|u\rangle)\)</div></div>
+<p>つまり \(B\) を作用させても、結果は \(A\) の固有値 \(a\) に対応する空間にとどまる。その空間が1次元なら \(B|u\rangle\) は \(|u\rangle\) の定数倍。ところが同じ固有値に独立な状態が複数あると、その中で混ざりうる。これが縮退のある場合に注意する点。</p>
+<p>そこで、その空間の中で \(B\) を対角化する。選び直した基底は \(A\) の固有状態のまま、\(B\) の固有状態にもなる。これが同時固有基底。\(A\) だけを測るときは、同じ固有値に対応する正規直交基底の各確率を足す。</p>
 </section>
 <section id="practice"><small>1/1　任意の確認演習　｜　35分</small>
 <h2 style="margin-top:18px">① ノートを閉じて解く · 15分</h2>
-<p>正規直交基底で A の第1行は (3, 1)、第2行は (1, 3)。状態は |ψ⟩ = (2|1⟩ + |2⟩)/√5。</p>
-<p>固有値を小さい順に並べ、規格化した固有ケットから U を作る。U†AU と U†C を求め、各測定確率と期待値を計算。C†AC でも検算し、期待値が1回で出るか説明しよう。</p>
-<details><summary><b>解いたら開く　答え合わせ</b></summary><div>det(A−λI) = (3−λ)²−1 = 0。固有値2には (|1⟩−|2⟩)/√2、4には (|1⟩+|2⟩)/√2。<p>U の列は (1,−1)ᵀ/√2 と (1,1)ᵀ/√2。U†AU = diag(2,4)。U†C = (1,3)ᵀ/√10。</p>P(2)=1/10、P(4)=9/10。平均は (2+36)/10 = 19/5。AC = (7,5)ᵀ/√5 より C†AC = (14+5)/5 = 19/5。1回で出るのは2か4だけ。</div></details>
+<p>正規直交基底で \(A=\begin{pmatrix}3&1\\1&3\end{pmatrix}\)。状態は \(|\psi\rangle=\frac{2|1\rangle+|2\rangle}{\sqrt5}\)。</p>
+<p>固有値を小さい順に並べ、規格化した固有ケットから \(U\) を作る。\(U^\dagger AU\) と \(U^\dagger C\) を求め、各測定確率と期待値を計算。\(C^\dagger AC\) でも検算し、期待値が1回で出るか説明しよう。</p>
+<details><summary><b>解いたら開く　答え合わせ</b></summary><div>\(\det(A-\lambda I)=(3-\lambda)^2-1=0\)。固有値2には \(\frac{|1\rangle-|2\rangle}{\sqrt2}\)、4には \(\frac{|1\rangle+|2\rangle}{\sqrt2}\)。<p>\(U=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix}\)。\(U^\dagger AU=\begin{pmatrix}2&0\\0&4\end{pmatrix}\)。\(U^\dagger C=\frac1{\sqrt{10}}\begin{pmatrix}1\\3\end{pmatrix}\)。</p>\(P(2)=\frac1{10}\)、\(P(4)=\frac9{10}\)。平均は \(\frac{2+36}{10}=\frac{19}{5}\)。\(AC=\frac1{\sqrt5}\begin{pmatrix}7\\5\end{pmatrix}\) より \(C^\dagger AC=\frac{14+5}{5}=\frac{19}{5}\)。1回で出るのは2か4だけ。</div></details>
 <h2>② つまずいた点を口頭で確認 · 10分</h2>
 <small>問いに答えてからタップ</small>
-<details><summary><b>問45　期待値4が出る確率は？</b></summary><div>測定値は6と2が各50%。平均は6×½ + 2×½ = 4。4は固有値に含まれず、P(4)=0。</div></details><details><summary><b>問45　U と U†C は何を表す？</b></summary><div>U の各列は固有ケットを元の基底で表したもの。U†C は与えられた状態の新しい係数。6、2の順なら (1+2i, 1−2i)ᵀ/√10。各成分の絶対値の2乗が確率。</div></details><details><summary><b>問45　固有値を求めるのに |ψ⟩ は必要？</b></summary><div>不要。det(A−λI)=0 から求める。状態は列ベクトルで、一般には固有状態とは限らない。小さい順の指定なら U の列も2、6の順にする。</div></details><details><summary><b>問23　C = UC′ の共役転置は？</b></summary><div>C† = C′†U†。積の順序が逆になる。C†AC = C′†(U†AU)C′ を白紙で再現しよう。</div></details>
+<details><summary><b>問45　期待値4が出る確率は？</b></summary><div>測定値は6と2が各50%。平均は\(6\cdot\frac12+2\cdot\frac12=4\)。4は固有値に含まれず、\(P(4)=0\)。</div></details><details><summary><b>問45　\(U\) と \(U^\dagger C\) は何を表す？</b></summary><div>\(U\) の各列は固有ケットを元の基底で表したもの。\(U^\dagger C\) は与えられた状態の新しい係数。6、2の順なら \(\frac1{\sqrt{10}}\begin{pmatrix}1+2i\\1-2i\end{pmatrix}\)。各成分の絶対値の2乗が確率。</div></details><details><summary><b>問45　固有値を求めるのに \(|\psi\rangle\) は必要？</b></summary><div>不要。\(\det(A-\lambda I)=0\) から求める。状態は列ベクトルで、一般には固有状態とは限らない。小さい順の指定なら \(U\) の列も2、6の順にする。</div></details><details><summary><b>問23　\(C=UC'\) の共役転置は？</b></summary><div>\(C^\dagger=(C')^\dagger U^\dagger\)。積の順序が逆になる。\(C^\dagger AC=(C')^\dagger(U^\dagger AU)C'\) を白紙で再現しよう。</div></details>
 <h2>③ 縮退と同時固有状態 · 10分</h2><p>演習3で交換子を展開し、縮退した部分空間でどの演算子を対角化するか説明する。固有ケットを両方の演算子に代入して確認。</p>
 <p><small>続きは調和振動子 · 90分　交換関係の例題 → 小出Ⅰ 6.5 → 数演算子とエネルギー固有値の導出。余裕があれば位置の2乗の期待値へ。</small></p></section>
 <nav><button>学習計画</button><button>要復習</button><button>学習記録</button></nav><main></main>

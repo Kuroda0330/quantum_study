@@ -1,13 +1,47 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>量子力学 1B ｜ 学習ノート</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:880px;padding:24px 16px 80px;background:#f6f7f5;color:#193533;font:15px/1.7 system-ui,sans-serif}header,.line,summary,nav{display:flex;align-items:center;gap:12px}header,.line{justify-content:space-between}small,footer{font-size:13px;color:#526b67}header b{font-size:18px}i{font:italic 28px Georgia;color:#138271}section,details{background:white;border:1px solid #dae3df;border-radius:16px;margin:10px 0;overflow:hidden}section{padding:20px}article{background:#103d3b;color:white;border-radius:20px;margin:18px 0;padding:24px;position:relative;overflow:hidden}article small{color:#bfe7dc}canvas{position:absolute;right:0;top:0;width:48%;height:122px}strong{font-size:36px;letter-spacing:-1px}h2{font-size:18px;margin:0 0 6px}p{margin:6px 0}progress{accent-color:#80e6bc;width:100%;height:12px;margin:12px 0}button{font:inherit;border:0;border-radius:10px;background:#e5eeea;color:#16443d;padding:8px 14px;cursor:pointer}nav{margin:22px 0 12px;gap:5px}nav button{flex:1;padding:9px 2px}button[aria-pressed=true],#jump{background:#14685c;color:white}summary{padding:16px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary b{flex:1}summary:after{content:'＋'}details[open] summary:after{content:'−'}details[open]{border-color:#418878}details div{padding:0 16px 16px}label{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;border-top:1px solid #edf0ef}input{height:20px;width:20px;accent-color:#14685c;flex:none}label:has(:checked){color:#647874}em{font:normal 13px system-ui;background:#eff4f0;border-radius:7px;padding:5px 8px;color:#28584a}.weak{color:#9d491d;background:#fff1dd}footer{margin-top:22px}#jump{margin-top:12px}time{font-variant-numeric:tabular-nums;color:#45736a} @media(max-width:480px){summary{gap:7px;padding:14px 10px;font-size:14px}article{padding:18px}canvas{width:40%}section{padding:16px}header b{font-size:16px}}
-#review a{color:#14685c}#review h3{margin:22px 0 5px;border-top:1px solid #dae3df;padding-top:16px;font-size:17px}#review p{line-height:1.9}#review .eq{background:#eff6f3;padding:10px 14px;border-radius:10px;overflow-wrap:anywhere}#review a{display:inline-block;margin-right:14px;padding:5px 0}#review [id]{scroll-margin-top:14px}mjx-container{font-size:110%!important}#review .eq{padding:10px 12px}.mathrow{overflow-x:auto;white-space:nowrap;padding:9px 2px;text-align:center;font-size:16px}#practice p,#practice details div{line-height:2.1}#practice mjx-container{margin:5px 0}#practice summary mjx-container{margin:0}@media(max-width:440px){.mathrow{font-size:14px}#review .eq{padding:8px}}
+ :is(#review,#dec31) a{color:#14685c} :is(#review,#dec31) h3{margin:22px 0 5px;border-top:1px solid #dae3df;padding-top:16px;font-size:17px} :is(#review,#dec31) p{line-height:1.9} :is(#review,#dec31) .eq{background:#eff6f3;padding:10px 14px;border-radius:10px;overflow-wrap:anywhere} :is(#review,#dec31) a{display:inline-block;margin-right:14px;padding:5px 0} :is(#review,#dec31) [id]{scroll-margin-top:14px}mjx-container{font-size:110%!important} :is(#review,#dec31) .eq{padding:10px 12px}.mathrow{overflow-x:auto;white-space:nowrap;padding:9px 2px;text-align:center;font-size:16px}#practice p,#practice details div{line-height:2.1}#practice mjx-container{margin:5px 0}#practice summary mjx-container{margin:0}@media(max-width:440px){.mathrow{font-size:14px} :is(#review,#dec31) .eq{padding:8px}}
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 <header><b><i>ψ</i>　量子力学 1B</b><small>期末試験　2027.1.19</small></header>
 <article><canvas width="800" height="260" aria-hidden="true"></canvas><small>試験まで</small><br><strong id="days"></strong><br><br><div class="line"><b id="pct"></b><small id="count"></small></div><progress id="bar"></progress><div>1/10 までに全範囲を一周　·　1日 2時間以上</div></article>
-<section><small>次の課題</small><h2 id="next"></h2><p id="task"></p><small id="book"></small><br><a href="#review" style="color:#14685c">1/1 理論ノートへ</a>　<button id="jump">課題を開く ↓</button></section>
-<section id="review"><small>12/31　理論ノート　｜　問23〜45</small>
+<section><small>次の課題</small><h2 id="next"></h2><p id="task"></p><small id="book"></small><br><a href="#review" style="color:#14685c">最新の理論ノートへ</a>　<button id="jump">課題を開く ↓</button></section>
+<section id="review"><small>1/1 学習分 · 1/2 深夜まで　｜　問46〜58</small>
+<h2>同じ「係数」でも、何を展開している？</h2>
+<p>今日は基礎の定着を優先。内積で係数を取り出す方法と基底変換がつながった。問49では期待値3問がすべて正解。問50は余事象、問52は測定後の状態から正しく判断できた。</p>
+<p class="eq"><b>次回の入口</b>　符号を復習して問59（10分）→ 中間形式の記述1題（30分、目標8割）→ 小出Ⅰ 6.5の生成・消滅演算子。記述の達成度はまだ未判定。</p>
+<a href="#coeff">展開係数</a><a href="#joint">縮退</a><a href="#prob">確率と平均</a><a href="#post">測定後</a><a href="#sign">交換子</a><a href="#dec31">12/31のノート</a>
+<h3 id="coeff">問46〜47　どのブラをかけるか</h3>
+<p>固有ケットを元の基底で展開した係数が、行列の固有ベクトルの成分。位置のブラをかけると位置表示の固有関数になる。ケットだけで出題されたら、関数に直す手順は省ける。</p>
+<div class="eq">元の基底で見た固有状態　\(U_{ji}=\langle j|u_i\rangle\)<br>位置表示　\(u_i(x)=\langle x|u_i\rangle\)<br>固有基底で見た準備状態　\(c_i=\langle u_i|\psi\rangle\)</div>
+<p>問47では、先に二つの固有ケットを足したため、どの項にどの係数がかかるかが崩れた。各ケット全体に係数を掛けてから、同じ基底ごとにまとめる。</p>
+<div class="eq"><div class="mathrow">\(c_1|u_1\rangle+c_2|u_2\rangle\)</div><div class="mathrow">\(\displaystyle=\frac{(c_1+2c_2)|1\rangle+i(2c_1-c_2)|2\rangle}{\sqrt5}\)</div></div>
+<p>もっと直接には、左から \(\langle u_1|\) をかければ、直交性で第2項が消え、規格化で第1項の係数だけが残る。これを全行まとめて行うのが \(C'=U^\dagger C\)。問48のように、基底が変わらない第3成分にも全体の係数がかかるので \(c_3=2/\sqrt6\)。最後は \(\sum_i|c_i|^2=1\) で検算。</p>
+<h3 id="joint">問48　固有値が保たれることと、同じ向きに残ること</h3>
+<p>縮退度は、同じ固有値に対応する固有空間の次元。交換する場合、\(A|v\rangle=a|v\rangle\) なら次が成り立つ。</p>
+<div class="eq mathrow">\(A(B|v\rangle)=BA|v\rangle=aB|v\rangle\)</div>
+<p>問48で \(B|1\rangle=i|2\rangle\) となっても、\(A\) の固有値は2のまま。二重縮退しているので、同じ固有空間の中で別の方向へ移れる。だから \(|1\rangle\) 自体は \(B\) の固有状態とはいえない。</p>
+<p>同時固有状態の条件は、両方を作用させて同じケットの定数倍になること。例えば \(|3\rangle\) は \(A\) で5倍、\(B\) で3倍。倍率は違ってよい。残る二次元の空間で \(B\) を対角化すると、両方の条件を満たす基底がそろう。</p>
+<h3 id="prob">問48〜50　確率を二度二乗しない</h3>
+<p>表の見出しを先に見る。振幅なら絶対値の2乗を取る。すでに確率ならそのまま使う。問49で測定値の組が \((5,3)\) となる確率は \(2/3\)。二乗して \(4/9\) にすると別の値になってしまう。</p>
+<p>「かつ」は条件に合う行を選ぶ指示。該当する行の確率を足す。積の期待値を求めるときに初めて、それぞれの行の確率に二つの測定値の積を掛けて合計する。</p>
+<div class="eq mathrow">\(\displaystyle P(A=a)=\sum_{j:a_j=a}|c_j|^2\)</div>
+<div class="eq mathrow">\(\displaystyle\langle AB\rangle=\sum_j a_jb_j|c_j|^2\)</div>
+<h3 id="post">問50〜52　測定結果がわかると、分母が変わる</h3>
+<p>問50の余事象の使い方は正しい。\(A\) の候補が2と5だけなので、\(P(A=2)=1-9/14=5/14\)。この値が次の規格化にも使える。</p>
+<p>縮退を区別しない理想射影測定で2が出たら、対応する二つの成分を相対位相ごと残す。残した直後のベクトルのノルムの2乗は \(5/14\)。その平方根で割って長さを1に戻す。</p>
+<div class="eq mathrow">\(\displaystyle |\psi_{\rm after}\rangle=\frac{|u_1\rangle+2i|u_2\rangle}{\sqrt5}\)</div>
+<p>最初から両方の結果がそろう確率は \(4/14\)。すでに2が出た場合に限ると、全体として数えるのは \(5/14\) の部分だけ。だから次に \(B=-1\) が出る条件付き確率は \((4/14)/(5/14)=4/5\)。</p>
+<h3 id="sign">問53〜58　符号と外に残る演算子を別々に追う</h3>
+<p>積を展開するとき、交換子に入れなかった因子は元の位置に残す。符号は交換子の左右を入れ替えたときに反転する。</p>
+<div class="eq"><div class="mathrow">\([p^2,x]=p[p,x]+[p,x]p\)</div><div class="mathrow">\(=-2i\hbar p\)</div></div>
+<p>問55で符号は正しかった。外に残るのは二乗されていた \(p\)。問57のように \(xp\) と \(px\) が並んだら、順番をそろえる前に交換子を確認する。</p>
+<p>角運動量は \(x\to y\to z\to x\) の順が正。問58の第2項は逆順の負号と虚数の積を分けて書く。</p>
+<div class="eq mathrow">\(i[L_z,L_y]=i(-i\hbar L_x)=+\hbar L_x\)</div>
+<p><b>再開は問59から。</b> \(L_-=L_x-iL_y\) について \([L_z,L_-]\) を定義から展開し、途中の符号を一行ずつ書く。</p>
+</section>
+<section id="dec31"><small>12/31　理論ノート　｜　問23〜45</small>
 <h2>対角化すると、なぜ測定確率がわかるのか</h2>
 <p>問45では、固有値を求めたあとに、もう一度「係数を求める」場面があった。最初に探すのは<b>測定値ごとに対応する固有状態</b>。次に調べるのは<b>準備した状態が、それぞれの固有状態とどれだけ重なるか</b>。この二つを分けると、計算の目的が見えてくる。</p>
 <a href="#basis">基底と係数</a><a href="#diag">対角化</a><a href="#measure">測定と平均</a><a href="#commute">交換と縮退</a><a href="#practice">演習へ ↓</a>
@@ -53,20 +87,20 @@
 const plan=[
 ['12/30','状態ケットと測定','小出 I 6.2〜6.4 ｜ 演習1','規格化と内積','測定確率と期待値','完全性関係から演算子を構成する'],
 ['12/31','基底変換と対角化','中間範囲 p.17〜20、28〜31 ｜ 演習2','新しい基底で成分を求める','固有基底で対角化し測定確率を求める','問23　期待値を元の基底・新しい基底・測定確率の3通りで求める'],
-['12/31','交換関係と縮退','小出 I 6.7〜6.8 ｜ 中間範囲 p.36〜39、46〜49','交換子を定義から展開する','縮退部分空間で対角化する','演習3で同時固有ケットを求める'],
-['1/1','調和振動子','小出 I 6.5 ｜ 中間範囲 p.52〜58','生成・消滅演算子の交換関係を導く','ノルムから係数を求める','位置の2乗の期待値を計算する'],
-['1/2','角運動量','小出 I 6.6 ｜ 中間範囲 p.66〜77','昇降演算子の交換関係を示す','規格化係数を導く','演習5で行列を構成する'],
-['1/3','スピンと測定','小出 I 8.1 ｜ 講義 p.4〜14','パウリ行列を構成する','異なる軸での測定確率を求める','演習6で分散を計算する'],
-['1/4','スピンの回転','講義 p.15〜27 ｜ 演習7','回転演算子を指数関数から導く','任意方向の固有ケットを求める','回転後の測定確率を求める'],
-['1/5','テンソル積','講義 p.28〜42 ｜ 演習8','積状態を列表示する','部分系の演算子を4行4列で表す'],
+['1/1〜2','交換関係と縮退','小出 I 6.7〜6.8 ｜ 中間範囲 p.36〜39、46〜49','交換子を定義から展開する','縮退部分空間で対角化する','中間形式の総合記述で同時固有ケットを求める（目標8割）','問47〜48　ケットの展開と同時対角化（誘導あり）','問49〜52　測定確率・期待値・再規格化','問53〜58　交換子の展開と符号','問59　下降演算子の交換関係'],
+['1/2','調和振動子','小出 I 6.5 ｜ 中間範囲 p.52〜58','生成・消滅演算子の交換関係を導く','ノルムから係数を求める','位置の2乗の期待値を計算する'],
+['1/3','角運動量','小出 I 6.6 ｜ 中間範囲 p.66〜77','昇降演算子の交換関係を示す','規格化係数を導く','演習5で行列を構成する'],
+['1/4','スピンと測定','小出 I 8.1 ｜ 講義 p.4〜14','パウリ行列を構成する','異なる軸での測定確率を求める','演習6で分散を計算する'],
+['1/5','スピンの回転','講義 p.15〜27 ｜ 演習7','回転演算子を指数関数から導く','任意方向の固有ケットを求める','回転後の測定確率を求める'],
+['1/6','テンソル積','講義 p.28〜42 ｜ 演習8','積状態を列表示する','部分系の演算子を4行4列で表す'],
 ['1/6','二つのスピンの合成','小出 II 10.4 ｜ 講義 p.43〜56','降演算子から三重項を作る','直交性から一重項を作る','演習9で全スピンの2乗を対角化する'],
 ['1/7','一般の角運動量合成','小出 I 8.4 ｜ 講義 p.57〜69','合成できる量子数を列挙する','p.65 の理解度チェックを解く','演習10で相互作用の固有値を求める'],
 ['1/8','縮退のない摂動論','小出 I 7.1 ｜ 講義 p.83〜88','一次のエネルギーとケット補正を導く','二次のエネルギー補正を導く','二次のケット補正と規格化を確認する'],
 ['1/9','調和振動子への摂動','小出 I 7.3 ｜ 講義 p.89〜97','位置と位置の2乗による補正を求める','演習12で4乗の行列要素を求める','二次までのエネルギーを計算する'],
 ['1/10','縮退がある場合','小出 I 7.4 ｜ 講義 p.99〜105','分母がゼロになる理由を説明する','縮退部分の摂動を対角化する','二次元調和振動子の例題を解く'],
 ...['スピンと回転','合成系','調和振動子と摂動','予想試験 1','苦手分野','予想試験 2','予想試験 3','最終確認'].map((t,i)=>['1/'+(11+i),t,'総復習 ｜ 大問1・2',t.startsWith('予想')?'大問2問を時間を計って解く':'資料を閉じて重要な導出を再現する','間違えた箇所を解き直す'])];
-const done=new Set(['0-0','0-1','0-2','1-0','1-1','1-2','2-0']), review=new Set(['1-1','1-2','2-1','2-2']);
-const log=[['12/31','問23〜45 · 対角化と測定','小出Ⅰ 6.7〜6.8 初読。交換子と縮退を練習。問45で対角化に成功。状態の展開はヒント後に正解。期待値の計算と測定値の区別、同時固有ケットの記述は再確認。<br><a href="#review">理論ノートへ</a>'],['12/31','基底変換・問22まで','固有基底での測定確率を計算。行列積の順序と、期待値が基底によらない理由を記述で確認する。'],['12/30','状態ケットと測定','小出 I 6.2〜6.4 を初読。測定確率と外積表示を翌日の記述問題で復習。']];
+const done=new Set(['0-0','0-1','0-2','1-0','1-1','1-2','2-0','2-1','2-3','2-4','2-5']), review=new Set(['1-1','1-2','2-1','2-2','2-3','2-4','2-5','2-6']);
+const log=[['1/1〜2','問46〜58 · 基礎の定着','問47でケットとブラを自力で作成。問48は誘導付きで同時対角化。問49の期待値3問、問50の余事象、問52の連続測定は正解。問54・55・58の符号と残る因子を復習。問59と総合記述は未回答。調和振動子は次回へ。<br><a href="#review">今回の理論ノートへ</a>'],['12/31','問23〜45 · 対角化と測定','小出Ⅰ 6.7〜6.8 初読。交換子と縮退を練習。問45で対角化に成功。状態の展開はヒント後に正解。期待値の計算と測定値の区別、同時固有ケットの記述は再確認。<br><a href="#dec31">理論ノートへ</a>'],['12/31','基底変換・問22まで','固有基底での測定確率を計算。行列積の順序と、期待値が基底によらない理由を記述で確認する。'],['12/30','状態ケットと測定','小出 I 6.2〜6.4 を初読。測定確率と外積表示を翌日の記述問題で復習。']];
 </script><script>
 const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('nav button')],main=document.querySelector('main');
 let state={},tab=0,open=-1;
@@ -81,7 +115,7 @@ function render(){
 let total=0,n=0,first=-1,focus='',html='';
 plan.forEach(([date,title,ref,...tasks],i)=>{
 let body='',marked=0,checked=0;
-tasks.forEach((t,j)=>{let key=i+'-'+j,c=has(key,state),r=has('r'+key,state);total++;if(c){n++;checked++}else if(first<0){first=i;focus=t}if(r)marked++;
+tasks.forEach((t,j)=>{let key=i+'-'+j,c=has(key,state),r=has('r'+key,state);total++;if(c){n++;checked++}else if(first<0){first=i;focus=t}if(key==='2-6'&&!c){first=i;focus=t}if(r)marked++;
 if(tab!==1||r)body+='<label><input type="checkbox" data-k="'+key+'" '+(c?'checked':'')+'>'+t+'</label><button class="'+(r?'weak':'')+'" data-r="'+key+'">'+(r?'要復習を解除':'要復習に追加')+'</button>'});
 if(body)html+='<details id="p'+i+'" '+(i===open||tab===1?'open':'')+'><summary><time>'+date+'</time><b>'+title+'</b><em>'+checked+'/'+tasks.length+'</em></summary><div><p><small>'+ref+'</small></p>'+body+'</div></details>'});
 $('next').textContent=first<0?'全課題完了':plan[first][1];$('task').textContent=focus;$('book').textContent=first<0?'':plan[first][2];$('jump').hidden=first<0;
